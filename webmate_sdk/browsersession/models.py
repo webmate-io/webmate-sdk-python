@@ -187,8 +187,8 @@ class FactRequest:
 
     def to_json(self) -> Mapping[str, Any]:
         payload: dict[str, Any] = {"factType": self.fact_type.to_json()}
-        if self.params:
-            payload["params"] = self.params.to_json()
+        if self.params is not None:
+            payload["params"] = {"value": self.params.to_json()}
         return payload
 
 

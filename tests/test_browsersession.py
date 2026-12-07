@@ -10,7 +10,12 @@ import requests
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 
 from webmate_sdk import AuthInfo, WebmateEnvironment
-from webmate_sdk.browsersession import BrowserSessionClient
+from webmate_sdk.browsersession import (
+    BrowserSessionStateExtractionConfig,
+    FactParams,
+    FactRequest,
+    FactType,
+)
 from webmate_sdk.browsersession.models import Browser, Platform
 from webmate_sdk.ids import BrowserSessionId
 from webmate_sdk.session import WebmateSession
@@ -67,6 +72,22 @@ class BrowserSessionClientTest(unittest.TestCase):
         self.assertTrue(extraction["extractDomStateData"])
         self.assertEqual(extraction["screenShotConfig"]["fullPage"], True)
         self.assertIn("hideFixedElements", extraction["screenShotConfig"])
+
+    @mock.patch("webmate_sdk.http.requests.Session.request")
+    def test_create_state_sends_wrapped_fact_parameters(self, mock_request):
+        mock_request.return_value = make_response(json_data=str(uuid.uuid4()))
+        config = BrowserSessionStateExtractionConfig(requested_facts=[
+            FactRequest(FactType.from_artifact("Page.ContentAnalysis"), FactParams({"limit": 2})),
+            FactRequest(FactType.from_finding("LayoutComparison.IncorrectDimensions")),
+        ])
+
+        self.client.create_state(self.browser_session_id, "checkpoint", config)
+
+        _, kwargs = mock_request.call_args
+        self.assertEqual(kwargs["json"]["extractionConfig"]["requestedFacts"], [
+            {"factType": {"artifactType": "Page.ContentAnalysis"}, "params": {"value": {"limit": 2}}},
+            {"factType": {"findingType": "LayoutComparison.IncorrectDimensions"}},
+        ])
 
     @mock.patch("webmate_sdk.http.requests.Session.request")
     def test_finish_action_posts_artifact(self, mock_request):
