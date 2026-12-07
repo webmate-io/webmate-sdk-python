@@ -8,29 +8,24 @@ management.
 
 ## Quick start
 
+Set `WEBMATE_API_TOKEN` to your API token and `WEBMATE_PROJECT_ID` to the UUID of
+a project the token can access. Set `WEBMATE_EMAIL` if your environment requires
+an email address for API authentication.
+
 ```python
-from webmate_sdk import AuthInfo, WebmateEnvironment, WebmateSession
+import os
+
+from webmate_sdk import AuthInfo, ProjectId, WebmateEnvironment, WebmateSession
 
 session = WebmateSession(
-    auth=AuthInfo(api_token="<token>", email="user@example.com"),
+    auth=AuthInfo(api_token=os.environ["WEBMATE_API_TOKEN"], email=os.getenv("WEBMATE_EMAIL")),
     environment=WebmateEnvironment(),
-    project_id=None,  # set to ProjectId(...) if you work in a fixed project
+    project_id=ProjectId(os.environ["WEBMATE_PROJECT_ID"]),
 )
 
-# Query Selenium capabilities in the default project:
+# Query Selenium capabilities and list jobs in the configured project.
 capabilities = session.selenium.get_capabilities()
-
-# Trigger a job run:
-from webmate_sdk.jobs import JobConfigName, PortName, WMValue, WMDataType
-
-inputs = {
-    PortName("vehicleSpec"): WMValue(WMDataType("LiveExpeditionSpec"), {"foo": "bar"}),
-}
-run_id = session.job_engine.start_job(
-    JobConfigName("MyJob"),
-    job_instance_name="Nightly",
-    input_values=inputs,
-)
+job_ids = session.job_engine.list_jobs()
 ```
 
 Most client methods accept either the strongly typed identifier wrappers from
@@ -46,16 +41,18 @@ Most client methods accept either the strongly typed identifier wrappers from
 
 ## Install
 
-Install the SDK in editable mode:
+Install the published SDK from PyPI.
 
 ```bash
-pip install webmate-sdk
+python -m pip install webmate-sdk
 ```
 
 ## SDK tests
 
-Run the SDK unit tests:
+From a source checkout, install the SDK in editable mode with its development
+dependencies and run the unit tests.
 
 ```bash
-pytest tests -v
+python -m pip install -e ".[dev]"
+python -m pytest tests -v
 ```
