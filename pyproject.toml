@@ -1,6 +1,6 @@
 [project]
 name = "webmate-sdk"
-version = "0.1.2"
+version = "0.1.3"
 description = "Python SDK for webmate"
 authors = [
   { name = "webmate" },

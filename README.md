@@ -6,6 +6,9 @@ clients for browser sessions, the job engine, device control, test management,
 mail testing, artifacts, images, Selenium services, blob storage, and package
 management.
 
+See the [changelog](https://github.com/webmate-io/webmate-sdk-python/blob/main/CHANGES.md)
+for release notes.
+
 ## Quick start
 
 Set `WEBMATE_API_TOKEN` to your API token and `WEBMATE_PROJECT_ID` to the UUID of

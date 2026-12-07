@@ -2,7 +2,7 @@
 
 All notable changes to the webmate Python SDK will be documented in this file.
 
-## [Unreleased]
+## [0.1.3] - 2026-12-07
 ### New Features
 - `DeviceClient.install_app` accepts `wait=True` (with optional `timeout_seconds` / `poll_interval`) to block until the device reports the app as installed, and returns the id of the installed package
 - New method `DeviceClient.wait_for_installed_package` that waits until a device reports a package as installed; it raises `WebmateApiError` if the installation failed and `WebmateTimeoutError` if it does not finish in time. With `installation_id` it only considers that installation (`install_app(wait=True)` uses this, so a previous installation of the same package is not mistaken for the requested one)
