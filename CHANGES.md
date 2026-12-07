@@ -2,6 +2,10 @@
 
 All notable changes to the webmate Python SDK will be documented in this file.
 
+## [Unreleased]
+### Bug Fixes
+- Serialize `requestedFacts` parameters as `params.value` when creating a browser session state.
+
 ## [0.1.3] - 2026-12-07
 ### New Features
 - `DeviceClient.install_app` accepts `wait=True` (with optional `timeout_seconds` / `poll_interval`) to block until the device reports the app as installed, and returns the id of the installed package
